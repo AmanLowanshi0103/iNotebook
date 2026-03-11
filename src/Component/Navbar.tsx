@@ -42,9 +42,9 @@ function Navbar() {
                 About
               </Link>
             </div>
-            {!localStorage.getItem("token")?<div class="position-absolute top-0 end-0 my-2" >
-            <Link class="btn btn-primary me-md-2 mx-1" to="/login" role="button">Login</Link>
-            <Link class="btn btn-primary mx-1" to="/signup" role="button">SignUp</Link></div>:<div class="position-absolute top-0 end-0 my-2"><button class="btn btn-primary mx-2" onClick={logOut}>Logout</button></div>}
+            {!localStorage.getItem("token")?<div className="position-absolute top-0 end-0 my-2" >
+            <Link className="btn btn-primary me-md-2 mx-1" to="/login" role="button">Login</Link>
+            <Link className="btn btn-primary mx-1" to="/signup" role="button">SignUp</Link></div>:<div className="position-absolute top-0 end-0 my-2"><button className="btn btn-primary mx-2" onClick={logOut}>Logout</button></div>}
           </div>
         </div>
       </nav>

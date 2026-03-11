@@ -1,7 +1,8 @@
 import React from 'react'
 import NotesCard from './NotesCard'
+import { Props } from '../types/appTypes'
 
-function Home(props) {
+function Home(props:Props) {
   
   return (
     <>

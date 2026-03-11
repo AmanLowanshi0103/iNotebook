@@ -1,15 +1,17 @@
-import React from 'react'
+import React, {ChangeEvent} from 'react'
 import { useContext,useState } from 'react'
 import noteContext from '../Context/notes/noteContext'
 
-function AddNote(props) {
+
+
+function AddNote(props:any) {
     const {addNote}=useContext(noteContext)
     const [cNote,ucNote]=useState({ Title:"",Description:""})
-    const onChange=(e)=>
+    const onChange=(e:ChangeEvent<HTMLInputElement | HTMLTextAreaElement>)=>
         {
             ucNote({...cNote,[e.target.name] : e.target.value})
         }
-    const handleOnClick=(e)=>
+    const handleOnClick=(e:any)=>
         {
             e.preventDefault();
             addNote(cNote.Title,cNote.Description)
