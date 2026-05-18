@@ -1,35 +1,35 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import { Props,User } from '../types/appTypes';
 const host="http://localhost:5000"
 
-function Login(props) {
+function Login(props:Props) {
   let History=useNavigate()
   const [Email, setEmail] = useState('');
     const [Password, setPassword] = useState('');
 
-  const handleSubmit=async(e)=>
-    {
-      e.preventDefault()
-      const response = await fetch(`${host}/api/user/login`, {
-        method: "POST", // *GET, POST, PUT, DELETE, etc.
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({Email,Password}),
-      });
-      const jason= await response.json();
-      console.log(jason)
-      if(jason.success)
-        {
-          localStorage.setItem('token',jason.token)
-          History("/")
-          props.showAlert(" Successfully Login","success")
-        }
-      else
-      {
-        props.showAlert(" Invalid Login Credentials","danger")``
-      }
-    }
+  const handleSubmit = (e:any) => {
+  e.preventDefault();
+
+  // get stored users
+  let users = localStorage.getItem("users")
+  let userArray = users ? JSON.parse(users) : [];
+
+  // find matching user
+  const user = userArray.find(
+    (u:User) => u.Email === Email && u.Password === Password
+  );
+
+  if (user) {
+    // fake token
+    localStorage.setItem("token", "local-auth-token");
+
+    History("/");
+    props.showAlert("Successfully Login", "success");
+  } else {
+    props.showAlert("Invalid Login Credentials", "danger");
+  }
+};
   return (<>
     <form onSubmit={handleSubmit}>
       <div className="mb-3 my-2">
